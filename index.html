@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动态高级博客 | 未来科技与设计</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #6C63FF;
+      --secondary-color: #4A44C6;
+      --accent-color: #FF6584;
+      --dark-color: #2A2D43;
+      --light-color: #F8F9FA;
+      --gray-color: #6C757D;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: var(--dark-color);
+      background-color: #f9f9ff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 导航栏 */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    header.scrolled {
+      padding: 15px 0;
+      background-color: rgba(255, 255, 255, 0.98);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 32px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 40px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark-color);
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background-color: var(--primary-color);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--dark-color);
+    }
+
+    /* 英雄区域 */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      margin-top: 80px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--dark-color);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--gray-color);
+      margin-bottom: 30px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: white;
+      padding: 15px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+      border: 2px solid var(--primary-color);
+    }
+
+    .cta-button:hover {
+      background-color: transparent;
+      color: var(--primary-color);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(108, 99, 255, 0.4);
+    }
+
+    .hero-shapes {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.2;
+    }
+
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      background-color: var(--primary-color);
+      top: 10%;
+      right: 5%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      width: 200px;
+      height: 200px;
+      background-color: var(--accent-color);
+      top: 50%;
+      right: 15%;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    .shape-3 {
+      width: 150px;
+      height: 150px;
+      background-color: var(--secondary-color);
+      bottom: 10%;
+      right: 20%;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    /* 博客文章区域 */
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--dark-color);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary-color);
+    }
+
+    .section-title p {
+      color: var(--gray-color);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .blog-posts {
+      padding: 100px 0;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 40px;
+    }
+
+    .post-card {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      transform: translateY(0);
+    }
+
+    .post-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .post-image {
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .post-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .post-card:hover .post-image img {
+      transform: scale(1.1);
+    }
+
+    .post-content {
+      padding: 30px;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      color: var(--gray-color);
+      font-size: 14px;
+    }
+
+    .post-meta i {
+      margin-right: 5px;
+      color: var(--primary-color);
+    }
+
+    .post-meta span {
+      margin-right: 20px;
+    }
+
+    .post-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+      transition: var(--transition);
+    }
+
+    .post-card:hover .post-title {
+      color: var(--primary-color);
+    }
+
+    .post-excerpt {
+      color: var(--gray-color);
+      margin-bottom: 20px;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      color: var(--primary-color);
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .read-more i {
+      margin-left: 8px;
+      transition: var(--transition);
+    }
+
+    .read-more:hover {
+      color: var(--secondary-color);
+    }
+
+    .read-more:hover i {
+      transform: translateX(5px);
+    }
+
+    /* 特色区域 */
+    .featured-section {
+      padding: 100px 0;
+      background-color: var(--light-color);
+    }
+
+    .featured-post {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      background-color: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .featured-image {
+      height: 100%;
+      min-height: 400px;
+      overflow: hidden;
+    }
+
+    .featured-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .featured-post:hover .featured-image img {
+      transform: scale(1.05);
+    }
+
+    .featured-content {
+      padding: 40px;
+    }
+
+    .featured-tag {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* 关于区域 */
+    .about-section {
+      padding: 100px 0;
+      background-color: white;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--dark-color);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: var(--gray-color);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 页脚 */
+    footer {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 80px 0 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+
+    .footer-column h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--primary-color);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #b0b7c3;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      margin-right: 15px;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-5px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #b0b7c3;
+      font-size: 14px;
+    }
+
+    /* 动画 */
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .featured-post {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background-color: white;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: var(--transition);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .nav-links li {
+        margin: 15px 0;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .posts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .stats {
+        flex-direction: column;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <a href="#" class="logo"><i class="fas fa-blog"></i>DynamicBlog</a>
+
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">首页</a></li>
+          <li><a href="#blog">博客</a></li>
+          <li><a href="#featured">精选</a></li>
+          <li><a href="#about">关于</a></li>
+          <li><a href="#contact">联系</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="fade-in">探索科技与设计的未来</h1>
+        <p>一个专注于前沿技术、创新设计和数字趋势的动态博客。通过深度文章、教程和案例研究，帮助您了解最新的科技动态。</p>
+        <a href="#blog" class="cta-button">开始阅读 <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+  </section>
+
+  <!-- 博客文章区域 -->
+  <section class="blog-posts" id="blog">
+    <div class="container">
+      <div class="section-title">
+        <h2>最新文章</h2>
+        <p>探索我们最新发布的关于技术、设计和创新的深度文章</p>
+      </div>
+
+      <div class="posts-grid">
+        <!-- 文章1 -->
+        <article class="post-card fade-in">
+          <div class="post-image">
+            <img
+              src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+              alt="AI技术">
+          </div>
+          <div class="post-content">
+            <div class="post-meta">
+              <span><i class="far fa-calendar"></i> 2023年6月15日</span>
+              <span><i class="far fa-comment"></i> 24 评论</span>
+            </div>
+            <h3 class="post-title">AI在2023年的突破性进展</h3>
+            <p class="post-excerpt">探索人工智能在过去一年中的重大突破，从生成式AI到强化学习的最新进展，以及它们如何重塑我们的世界。</p>
+            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- 文章2 -->
+        <article class="post-card fade-in" style="animation-delay: 0.2s;">
+          <div class="post-image">
+            <img
+              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1154&q=80"
+              alt="Web设计">
+          </div>
+          <div class="post-content">
+            <div class="post-meta">
+              <span><i class="far fa-calendar"></i> 2023年6月10日</span>
+              <span><i class="far fa-comment"></i> 18 评论</span>
+            </div>
+            <h3 class="post-title">2023年网页设计趋势</h3>
+            <p class="post-excerpt">深入了解今年的网页设计趋势，从微交互到玻璃态设计，探索如何创建引人入胜的数字体验。</p>
+            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- 文章3 -->
+        <article class="post-card fade-in" style="animation-delay: 0.4s;">
+          <div class="post-image">
+            <img
+              src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1120&q=80"
+              alt="未来科技">
+          </div>
+          <div class="post-content">
+            <div class="post-meta">
+              <span><i class="far fa-calendar"></i> 2023年6月5日</span>
+              <span><i class="far fa-comment"></i> 32 评论</span>
+            </div>
+            <h3 class="post-title">量子计算：下一场技术革命</h3>
+            <p class="post-excerpt">量子计算将如何改变加密、药物发现和人工智能？我们探讨这项突破性技术的现状和未来潜力。</p>
+            <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色区域 -->
+  <section class="featured-section" id="featured">
+    <div class="container">
+      <div class="section-title">
+        <h2>精选文章</h2>
+        <p>深入了解我们最受欢迎和最具影响力的内容</p>
+      </div>
+
+      <div class="featured-post fade-in">
+        <div class="featured-image">
+          <img
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            alt="数据可视化">
+        </div>
+        <div class="featured-content">
+          <span class="featured-tag">深度分析</span>
+          <h3>数据可视化的艺术与科学</h3>
+          <p>在这个数据驱动的时代，如何将复杂信息转化为直观、有影响力的视觉呈现？本文探讨了数据可视化的基本原则、工具和最佳实践，帮助您创建既美观又实用的图表和信息图。</p>
+          <p>从颜色理论到交互设计，我们深入研究了如何使数据故事化，让观众不仅理解数据，还能从中获得洞察力。</p>
+          <a href="#" class="cta-button" style="margin-top: 20px;">阅读完整文章</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于区域 -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>关于我们</h2>
+        <p>我们是谁以及我们的使命</p>
+      </div>
+
+      <div class="about-content">
+        <div class="about-text fade-in">
+          <h3>我们致力于分享知识和启发创新</h3>
+          <p>DynamicBlog成立于2020年，是一个专注于科技、设计和创新的博客平台。我们的使命是提供高质量、深入的内容，帮助读者了解最新技术趋势，提升数字技能。</p>
+          <p>我们的团队由技术专家、设计师和内容创作者组成，他们热衷于探索和分享关于数字世界的见解。</p>
+
+          <div class="stats">
+            <div class="stat-item">
+              <div class="stat-number" id="postCount">0</div>
+              <div class="stat-label">已发布文章</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="readerCount">0</div>
+              <div class="stat-label">月活跃读者</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="yearCount">0</div>
+              <div class="stat-label">运营年份</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-image fade-in" style="animation-delay: 0.3s;">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            alt="团队协作">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>DynamicBlog</h3>
+          <p>一个专注于前沿技术、创新设计和数字趋势的动态博客。通过深度文章、教程和案例研究，帮助您了解最新的科技动态。</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>快速链接</h3>
+          <ul class="footer-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#blog">博客文章</a></li>
+            <li><a href="#featured">精选内容</a></li>
+            <li><a href="#about">关于我们</a></li>
+            <li><a href="#contact">联系我们</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>热门分类</h3>
+          <ul class="footer-links">
+            <li><a href="#">人工智能</a></li>
+            <li><a href="#">网页设计</a></li>
+            <li><a href="#">数据科学</a></li>
+            <li><a href="#">未来科技</a></li>
+            <li><a href="#">数字营销</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>订阅我们</h3>
+          <p>订阅我们的新闻通讯，获取最新的文章和更新</p>
+          <div class="subscribe-form">
+            <input type="email" placeholder="您的邮箱地址"
+              style="width:100%; padding:12px; margin-top:15px; border-radius:5px; border:none;">
+            <button class="cta-button" style="margin-top:15px; width:100%;">订阅</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; <span id="currentYear"></span> DynamicBlog. 保留所有权利。 | 设计：高级动态效果博客</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function () {
+      // 设置当前年份
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // 导航栏滚动效果
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // 移动端菜单切换
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      menuToggle.addEventListener('click', function () {
+        navLinks.classList.toggle('active');
+        menuToggle.querySelector('i').classList.toggle('fa-bars');
+        menuToggle.querySelector('i').classList.toggle('fa-times');
+      });
+
+      // 平滑滚动到锚点
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            // 关闭移动端菜单
+            navLinks.classList.remove('active');
+            menuToggle.querySelector('i').classList.add('fa-bars');
+            menuToggle.querySelector('i').classList.remove('fa-times');
+
+            // 滚动到目标位置
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // 数字动画
+      function animateCounter(elementId, finalValue, duration = 2000) {
+        const element = document.getElementById(elementId);
+        const startValue = 0;
+        const increment = finalValue / (duration / 16); // 假设60fps
+        let currentValue = startValue;
+
+        const timer = setInterval(() => {
+          currentValue += increment;
+          if (currentValue >= finalValue) {
+            currentValue = finalValue;
+            clearInterval(timer);
+          }
+          element.textContent = Math.floor(currentValue);
+        }, 16);
+      }
+
+      // 当关于部分进入视口时触发数字动画
+      const aboutSection = document.querySelector('.about-section');
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.5
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // 触发数字动画
+            animateCounter('postCount', 156);
+            animateCounter('readerCount', 12500);
+            animateCounter('yearCount', 3);
+
+            // 停止观察
+            observer.unobserve(aboutSection);
+          }
+        });
+      }, observerOptions);
+
+      observer.observe(aboutSection);
+
+      // 卡片动画 - 当滚动到可见区域时触发
+      const fadeElements = document.querySelectorAll('.fade-in');
+
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.2
+      });
+
+      // 设置所有fade-in元素初始状态为暂停
+      fadeElements.forEach(element => {
+        element.style.animationPlayState = 'paused';
+        fadeObserver.observe(element);
+      });
+
+      // 添加形状点击效果
+      const shapes = document.querySelectorAll('.shape');
+      shapes.forEach(shape => {
+        shape.addEventListener('click', function () {
+          this.style.backgroundColor = getRandomColor();
+        });
+      });
+
+      // 生成随机颜色
+      function getRandomColor() {
+        const colors = ['#6C63FF', '#FF6584', '#36D1DC', '#FFD166', '#06D6A0'];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      // 添加文章卡片点击效果
+      const postCards = document.querySelectorAll('.post-card');
+      postCards.forEach(card => {
+        card.addEventListener('click', function (e) {
+          if (!e.target.classList.contains('read-more') && !e.target.closest('.read-more')) {
+            this.style.transform = 'translateY(-15px) scale(1.02)';
+            setTimeout(() => {
+              this.style.transform = 'translateY(-15px)';
+            }, 300);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
