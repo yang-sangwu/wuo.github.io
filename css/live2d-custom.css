@@ -1,0 +1,354 @@
+/*!
+ * Live2D 看板娘自定义样式
+ * 优化版本 - 右下角显示，鼠标悬停交互
+ */
+
+/* 看板娘容器调整 - 修复比例，右下角位置 */
+#waifu {
+  width: 280px !important;
+  height: 380px !important;
+  bottom: 20px !important;
+  top: auto !important;
+  right: 20px !important;
+  left: auto !important;
+  transform: none !important;
+  position: fixed !important;
+  z-index: 10 !important;
+  cursor: pointer;
+}
+
+#live2d {
+  width: 280px !important;
+  height: 380px !important;
+}
+
+/* 对话气泡美化 - 粉嫩可爱风格 */
+#waifu-tips {
+  background: linear-gradient(135deg, #ffb3d9 0%, #ff85c0 100%) !important;
+  color: white !important;
+  border: 3px solid #fff !important;
+  font-size: 14px !important;
+  padding: 12px 20px !important;
+  border-radius: 25px !important;
+  box-shadow: 0 8px 25px rgba(255, 133, 192, 0.5) !important;
+  animation: tipsBounce 0.5s ease-out !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  max-width: 250px !important;
+  text-align: center !important;
+  opacity: 0.98 !important;
+  min-height: auto !important;
+  top: -70px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  right: auto !important;
+}
+
+/* 对话气泡动画 */
+@keyframes tipsBounce {
+  0% {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.1);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.98;
+  }
+}
+
+/* 看板娘工具栏美化 - 移到看板娘左边，避免遮挡 */
+#waifu-tool {
+  background: linear-gradient(135deg, rgba(255, 224, 240, 0.95) 0%, rgba(255, 212, 229, 0.95) 100%) !important;
+  border-radius: 20px !important;
+  padding: 12px 8px !important;
+  box-shadow: 0 5px 20px rgba(255, 133, 192, 0.3) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 2px solid rgba(255, 255, 255, 0.8) !important;
+  bottom: 50% !important;
+  top: auto !important;
+  left: -50px !important;
+  right: auto !important;
+  transform: translateY(50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease !important;
+}
+
+/* 鼠标悬停时显示工具栏 */
+#waifu:hover #waifu-tool {
+  opacity: 1;
+  visibility: visible;
+  left: -5px;
+}
+
+#waifu-tool svg {
+  fill: #ff85c0 !important;
+  transition: all 0.3s ease !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: block !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-radius: 50% !important;
+  padding: 5px !important;
+  box-sizing: content-box !important;
+}
+
+#waifu-tool svg:hover {
+  fill: #ff4da6 !important;
+  transform: scale(1.2) rotate(10deg) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* 隐藏退出按钮(修复Press Esc问题) */
+#waifu-tool #waifu-tool-quit {
+  display: none !important;
+}
+
+/* 隐藏GitHub链接按钮 */
+#waifu-tool #waifu-tool-info {
+  display: none !important;
+}
+
+/* 看板娘底部装饰 - 粉嫩草坪效果 */
+#waifu::before {
+  content: '';
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 70px;
+  background: linear-gradient(180deg,
+    rgba(255, 179, 217, 0.3) 0%,
+    rgba(255, 133, 192, 0.4) 50%,
+    rgba(255, 105, 180, 0.5) 100%
+  );
+  border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+  z-index: -1;
+  animation: grassFloat 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 看板娘底部色块 - 托底效果 */
+#waifu::after {
+  content: '';
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 330px;
+  height: 50px;
+  background: linear-gradient(135deg,
+    rgba(255, 240, 246, 0.9) 0%,
+    rgba(255, 228, 240, 0.9) 100%
+  );
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(255, 133, 192, 0.3);
+  z-index: -2;
+  animation: shadowPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 草坪浮动动画 */
+@keyframes grassFloat {
+  0%, 100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(1.05);
+    opacity: 1;
+  }
+}
+
+/* 阴影脉冲动画 */
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* 响应式适配 - 修复自适应问题 */
+@media (max-width: 1400px) {
+  #waifu {
+    width: 260px !important;
+    height: 350px !important;
+    right: 15px !important;
+    bottom: 15px !important;
+  }
+
+  #live2d {
+    width: 260px !important;
+    height: 350px !important;
+  }
+
+  #waifu-tool {
+    left: -45px;
+  }
+
+  #waifu:hover #waifu-tool {
+    left: 0px;
+  }
+}
+
+@media (max-width: 1200px) {
+  #waifu {
+    width: 240px !important;
+    height: 320px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+  }
+
+  #live2d {
+    width: 240px !important;
+    height: 320px !important;
+  }
+
+  #waifu-tool {
+    padding: 10px 6px !important;
+    gap: 8px !important;
+    left: -40px;
+  }
+
+  #waifu:hover #waifu-tool {
+    left: 5px;
+  }
+
+  #waifu-tool svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+@media (max-width: 992px) {
+  #waifu {
+    width: 220px !important;
+    height: 300px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+  }
+
+  #live2d {
+    width: 220px !important;
+    height: 300px !important;
+  }
+
+  #waifu-tool {
+    left: -35px;
+    padding: 8px 5px !important;
+  }
+
+  #waifu:hover #waifu-tool {
+    left: 10px;
+  }
+
+  #waifu-tool svg {
+    width: 25px !important;
+    height: 25px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #waifu {
+    width: 180px !important;
+    height: 250px !important;
+    right: 5px !important;
+    bottom: 5px !important;
+  }
+
+  #live2d {
+    width: 180px !important;
+    height: 250px !important;
+  }
+
+  #waifu-tool {
+    left: -30px;
+    padding: 6px 4px !important;
+    gap: 6px !important;
+  }
+
+  #waifu:hover #waifu-tool {
+    left: 15px;
+  }
+
+  #waifu-tool svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  #waifu-tips {
+    font-size: 12px !important;
+    padding: 8px 15px !important;
+    max-width: 200px !important;
+  }
+
+  #waifu::before {
+    width: 200px;
+    height: 50px;
+    bottom: -25px;
+  }
+
+  #waifu::after {
+    width: 220px;
+    height: 40px;
+    bottom: -35px;
+  }
+}
+
+@media (max-width: 576px) {
+  #waifu {
+    width: 150px !important;
+    height: 210px !important;
+    right: 5px !important;
+    bottom: 60px !important;
+  }
+
+  #live2d {
+    width: 150px !important;
+    height: 210px !important;
+  }
+
+  #waifu-tool {
+    bottom: auto !important;
+    top: 50% !important;
+    left: -25px !important;
+    transform: translateY(-50%) !important;
+  }
+
+  #waifu:hover #waifu-tool {
+    left: 20px !important;
+  }
+
+  #waifu-tool svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  #waifu-tips {
+    font-size: 11px !important;
+    padding: 6px 12px !important;
+    max-width: 150px !important;
+  }
+}
+
+/* 防止小屏幕上看板娘遮挡内容 */
+@media (max-height: 600px) {
+  #waifu {
+    height: 280px !important;
+  }
+
+  #live2d {
+    height: 280px !important;
+  }
+}

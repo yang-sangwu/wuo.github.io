@@ -1,0 +1,111 @@
+{
+  "modelList": [
+    {
+      "id": 1,
+      "name": "Potion Maker",
+      "modelPath": "https://cdn.jsdelivr.net/gh/stevenjoez/live2d-widget@latest/assets/waifu-tips.json",
+      "modelName": "Pio",
+      "textures": ["https://cdn.jsdelivr.net/gh/stevenjoez/live2d-widget@latest/assets/Pio/model.json"]
+    },
+    {
+      "id": 2,
+      "name": "Hyperdimension Neptunia",
+      "modelPath": "https://cdn.jsdelivr.net/gh/stevenjoez/live2d-widget@latest/assets/waifu-tips.json",
+      "modelName": "Nep",
+      "textures": ["https://cdn.jsdelivr.net/gh/stevenjoez/live2d-widget@latest/assets/Nep/nep.json"]
+    },
+    {
+      "id": 3,
+      "name": "Hiyori",
+      "modelPath": "https://cdn.jsdelivr.net/gh/stevenjoez/live2d-widget@latest/assets/waifu-tips.json",
+      "modelName": "Hiyori",
+      "textures": ["https://cdn.jsdelivr.net/gh/stevenjoez/live2d-widget@latest/assets/hiyori/hiyori.model.json"]
+    }
+  ],
+  "messages": {
+    "welcome": [
+      "欢迎来到我的博客！",
+      "我是你的小助手～",
+      "有什么可以帮助你的吗？"
+    ],
+    "home": [
+      "这是首页哦～",
+      "想了解更多内容吗？",
+      "向下滚动看看吧～"
+    ],
+    "blog": [
+      "这是博客文章区域",
+      "有很多有趣的内容",
+      "选择一个你喜欢的吧～"
+    ],
+    "featured": [
+      "这是精选文章",
+      "都是最受欢迎的内容",
+      "一定要看看哦～"
+    ],
+    "about": [
+      "想了解我们吗？",
+      "这里有很多信息",
+      "我们很乐意与你分享～"
+    ],
+    "contact": [
+      "联系我们吧～",
+      "期待收到你的消息",
+      "我们会尽快回复的～"
+    ],
+    "click": [
+      "呀！你点我了～",
+      "有点痒哈哈～",
+      "要和我玩吗？",
+      "继续点我会害羞的～",
+      "今天心情怎么样？",
+      "要不要聊聊天？"
+    ],
+    "touch": [
+      "摸摸头～",
+      "好舒服呀～",
+      "谢谢你～",
+      "今天也要加油哦～"
+    ],
+    "morning": [
+      "早上好！新的一天开始了～",
+      "今天也要努力呀～",
+      "记得吃早餐哦～"
+    ],
+    "noon": [
+      "中午了，记得吃饭哦～",
+      "要好好休息～",
+      "下午继续加油～"
+    ],
+    "afternoon": [
+      "下午好，要不要喝杯茶？",
+      "工作累了吗？",
+      "放松一下吧～"
+    ],
+    "evening": [
+      "晚上好，今天过得怎么样？",
+      "辛苦了一天了～",
+      "记得早点休息哦～"
+    ],
+    "night": [
+      "夜深了，早点休息吧～",
+      "晚安～",
+      "做个好梦～"
+    ]
+  },
+  "interaction": {
+    "hover": [
+      "嗨～想和我聊天吗？",
+      "我在这里哦～",
+      "有什么问题吗？"
+    ],
+    "idle": [
+      "今天天气真好呢～",
+      "要不要听听音乐？",
+      "学习累了就休息一下吧～",
+      "加油！你是最棒的！",
+      "记得多喝水哦～",
+      "今天也要开心呀～"
+    ]
+  }
+}

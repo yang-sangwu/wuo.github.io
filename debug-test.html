@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live2D 工具栏调试</title>
+  <link rel="stylesheet" href="css/live2d-custom.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      min-height: 100vh;
+    }
+    .debug-info {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: monospace;
+      z-index: 1000;
+      max-width: 400px;
+    }
+    .debug-info h3 {
+      margin-top: 0;
+      color: #4CAF50;
+    }
+    .instructions {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+    .instructions h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .instructions p {
+      color: #666;
+      margin: 10px 0;
+    }
+    .check-item {
+      background: #f8f9fa;
+      padding: 10px;
+      margin: 10px 0;
+      border-left: 4px solid #007bff;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="debug-info">
+    <h3>🔧 调试信息</h3>
+    <p>打开浏览器控制台查看详细日志</p>
+    <p id="waifu-status">检查看板娘状态...</p>
+  </div>
+
+  <div class="instructions">
+    <h2>🎌 Live2D 工具栏测试</h2>
+
+    <div class="check-item">
+      <strong>✅ 看板娘显示：</strong> 应该出现在右下角
+    </div>
+
+    <div class="check-item">
+      <strong>🖱️ 鼠标悬停测试：</strong> 将鼠标悬停在看板娘上，工具栏应该会出现
+    </div>
+
+    <div class="check-item">
+      <strong>🎨 工具栏位置：</strong> 应该在看板娘左侧，完全可见，不会超出屏幕
+    </div>
+
+    <div class="check-item">
+      <strong>🎨 工具栏样式：</strong> 应该是粉色主题，带圆形背景
+    </div>
+
+    <div class="check-item">
+      <strong>🔄 切换看板娘：</strong> 点击人物图标应该能切换不同模型
+    </div>
+
+    <div class="check-item">
+      <strong>👗 换衣服功能：</strong> 点击T恤图标应该能切换服装
+    </div>
+
+    <div class="check-item">
+      <strong>📷 拍照功能：</strong> 点击相机图标应该能截图
+    </div>
+
+    <div class="check-item">
+      <strong>📱 响应式测试：</strong> 调整浏览器窗口大小
+    </div>
+
+    <p style="margin-top: 30px;">
+      <strong>🔍 如果工具栏不显示：</strong><br>
+      1. 检查控制台是否有错误信息<br>
+      2. 确认网络连接正常<br>
+      3. 等待3-5秒让Live2D完全加载
+    </p>
+  </div>
+
+  <!-- Live2D 看板娘 -->
+  <script>
+    localStorage.setItem('waifu-path', './waifu-tips.json');
+  </script>
+  <script src="https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/autoload.js"></script>
+  <script src="js/live2d-config.js"></script>
+
+  <script>
+    // 定期检查看板娘状态
+    let checkCount = 0;
+    const checkInterval = setInterval(() => {
+      checkCount++;
+      const waifu = document.getElementById('waifu');
+      const waifuTool = document.getElementById('waifu-tool');
+      const statusEl = document.getElementById('waifu-status');
+
+      if (waifu) {
+        if (waifuTool) {
+          statusEl.innerHTML = `✅ 看板娘和工具栏都已加载<br>工具栏按钮: ${waifuTool.children.length}个`;
+          clearInterval(checkInterval);
+        } else {
+          statusEl.innerHTML = `⚠️ 看板娘已加载，但工具栏未找到<br>检查次数: ${checkCount}`;
+        }
+      } else {
+        statusEl.innerHTML = `⏳ 等待看板娘加载...<br>检查次数: ${checkCount}`;
+      }
+
+      // 15秒后停止检查
+      if (checkCount > 30) {
+        clearInterval(checkInterval);
+        statusEl.innerHTML = '❌ 超时：看板娘未能正常加载';
+      }
+    }, 500);
+  </script>
+</body>
+</html>

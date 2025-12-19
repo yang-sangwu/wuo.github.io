@@ -1,0 +1,520 @@
+/* ===== 高级动画效果系统 ===== */
+
+/* 自定义光标相关样式 */
+.custom-cursor {
+  mix-blend-mode: difference;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.custom-cursor::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 158, 199, 0.3);
+  animation: cursorPulse 2s ease-in-out infinite;
+}
+
+@keyframes cursorPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+/* ===== 高级悬浮卡片效果 ===== */
+.post-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: transform;
+}
+
+.post-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: skewX(-15deg);
+  transition: left 0.6s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.post-card:hover::before {
+  left: 100%;
+}
+
+.post-card:hover {
+  transform: translateY(-20px) rotateX(5deg) rotateY(-5deg) scale(1.02);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.2),
+    0 0 40px rgba(255, 158, 199, 0.2),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.post-card .post-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== 智能导航高亮效果 ===== */
+.nav-links {
+  position: relative;
+}
+
+.nav-links::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #FF9EC7, #FFC75F);
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.nav-links[data-active="0"]::after {
+  transform: scaleX(1);
+  left: 40px;
+}
+
+.nav-links[data-active="1"]::after {
+  transform: scaleX(1);
+  left: 120px;
+}
+
+.nav-links[data-active="2"]::after {
+  transform: scaleX(1);
+  left: 200px;
+}
+
+.nav-links[data-active="3"]::after {
+  transform: scaleX(1);
+  left: 280px;
+}
+
+.nav-links[data-active="4"]::after {
+  transform: scaleX(1);
+  left: 360px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li.active a {
+  color: #6C63FF;
+  font-weight: 600;
+}
+
+/* ===== 充电动画按钮效果 ===== */
+.cta-button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(45deg, #FF9EC7, #FFB3D9);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+  z-index: 1;
+}
+
+.cta-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.cta-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.6s;
+}
+
+.cta-button:hover::after {
+  left: 100%;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 15px 30px rgba(108, 99, 255, 0.4),
+    0 0 30px rgba(108, 99, 255, 0.3);
+}
+
+.cta-button span {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== 视差滚动元素 ===== */
+.parallax-element {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.parallax-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  will-change: transform;
+}
+
+.parallax-layer-1 {
+  transform: translateY(0) scale(1.1);
+}
+
+.parallax-layer-2 {
+  transform: translateY(0) scale(1.05);
+}
+
+.parallax-layer-3 {
+  transform: translateY(0) scale(1);
+}
+
+/* ===== 微交互动画 ===== */
+.micro-bounce {
+  animation: microBounce 2s ease-in-out infinite;
+}
+
+@keyframes microBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.micro-rotate {
+  animation: microRotate 20s linear infinite;
+}
+
+@keyframes microRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.micro-pulse {
+  animation: microPulse 3s ease-in-out infinite;
+}
+
+@keyframes microPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* ===== 高级加载动画 ===== */
+@keyframes morphingShape {
+  0% { border-radius: 50% 60% 40% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 50% 60% 40% 70% / 60% 30% 70% 40%; }
+}
+
+.morphing-loader {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, #FF9EC7, #FFC75F);
+  animation: morphingShape 8s ease-in-out infinite, rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== 粒子爆发动画 ===== */
+@keyframes particleBurst {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--tx), var(--ty)) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(calc(var(--tx) * 2), calc(var(--ty) * 2)) scale(0);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleBurst 1s ease-out forwards;
+}
+
+/* ===== 磁性边框效果 ===== */
+.magnetic-border {
+  position: relative;
+  overflow: visible;
+}
+
+.magnetic-border::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, #FF9EC7, #FFC75F, #FFB3D9, #FF69B4);
+  background-size: 300% 300%;
+  border-radius: inherit;
+  z-index: -1;
+  animation: gradientShift 3s ease infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.magnetic-border:hover::before {
+  opacity: 1;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== 液体填充效果 ===== */
+.liquid-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-fill::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(108, 99, 255, 0.1) 50%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: width 0.6s ease;
+  z-index: 1;
+}
+
+.liquid-fill:hover::before {
+  width: 150%;
+}
+
+/* ===== 光泽扫描效果 ===== */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.6s;
+}
+
+.shimmer:hover::after {
+  left: 200%;
+}
+
+/* ===== 彩虹边框动画 ===== */
+.rainbow-border {
+  position: relative;
+  background: white;
+  border-radius: 15px;
+}
+
+.rainbow-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    #ff0000, #ff7f00, #ffff00, #00ff00,
+    #0000ff, #4b0082, #9400d3, #ff0000
+  );
+  border-radius: 15px;
+  z-index: -1;
+  animation: rainbowMove 3s linear infinite;
+  background-size: 300% 300%;
+}
+
+@keyframes rainbowMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ===== 立体翻转效果 ===== */
+.flip-card {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(10deg) rotateX(5deg);
+}
+
+.flip-card-front {
+  backface-visibility: hidden;
+  transform: translateZ(50px);
+}
+
+/* ===== 霓虹光晕效果 ===== */
+.neon-glow {
+  text-shadow:
+    0 0 10px currentColor,
+    0 0 20px currentColor,
+    0 0 30px currentColor,
+    0 0 40px currentColor;
+  animation: neonFlicker 2s infinite alternate;
+}
+
+@keyframes neonFlicker {
+  0%, 100% {
+    text-shadow:
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 30px currentColor;
+  }
+  50% {
+    text-shadow:
+      0 0 5px currentColor,
+      0 0 10px currentColor,
+      0 0 15px currentColor,
+      0 0 20px currentColor,
+      0 0 35px currentColor;
+  }
+}
+
+/* ===== 响应式动画适配 ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .custom-cursor,
+  #mouse-effects-canvas,
+  #particle-canvas {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .parallax-element {
+    transform: none !important;
+  }
+
+  .post-card:hover {
+    transform: translateY(-10px) scale(1.01) !important;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px) scale(1.02) !important;
+  }
+}
+
+/* ===== 性能优化 ===== */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform;
+}
+
+.smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== 自定义滚动条 ===== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #FF9EC7, #FFC75F);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #FFB3D9, #FF69B4);
+}
+
+/* ===== 选择文本样式 ===== */
+::selection {
+  background: rgba(108, 99, 255, 0.3);
+  color: #2A2D43;
+}
+
+::-moz-selection {
+  background: rgba(108, 99, 255, 0.3);
+  color: #2A2D43;
+}
